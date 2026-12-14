@@ -14,9 +14,9 @@ export { buildCriteria, buildQuestions, buildState } from "./questions.ts";
 export { composeCandidateJudgment } from "./normalize.ts";
 export { deriveCandidateVerdict } from "./rules.ts";
 export { COMPARE_THRESHOLDS, MAX_CRITERION_LEVEL } from "./types.ts";
+export type { CandidateInput } from "./questions.ts";
 export type {
   CandidateJudgment,
-  CandidateInput,
   ComparisonJudgment,
   CriterionDefinition,
   CriterionId,
