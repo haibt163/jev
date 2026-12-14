@@ -1,10 +1,10 @@
-# Jev Git Policy for OMP 2.0
+# Jev Git Policy
 
 ## Branching
 
 Application or engineering changes begin from current `main` unless a task explicitly names another base.
 
-Use a dedicated branch for each coherent task.
+Use a dedicated sub-branch for each coherent task and deliver every repository change through a pull request. Never commit or push directly to `main`.
 
 Example:
 
@@ -30,14 +30,11 @@ Prefer focused commits with messages describing the actual change.
 
 ## Push and merge
 
-By default:
+Within the authorized task, Codex may create the task branch, make focused commits, push the branch, and open a pull request.
 
-- OMP may create a task branch;
-- OMP may create a focused commit when authorized by the task contract;
-- OMP must not merge to `main`;
-- OMP must not treat a successful commit as approval to integrate.
+Owner authorization is required to push to any other protected branch. OMP handoffs stop before merge.
 
-The Project Owner controls final approval to merge to `main`.
+Merge to `main` requires explicit Project Owner approval on record. Record approval as a GitHub approval review or explicit approval comment by the Project Owner on the pull request. CI, agent review, and advisory feedback carry no merge authority.
 
 ## PR handoff
 
@@ -53,13 +50,11 @@ remaining risks
 PR URL
 ```
 
-The Chief Engineer reviews the evidence and diff before recommending approval.
-
-The Project Owner then approves or rejects the PR.
+The Senior Engineer is responsible for the evidence and integrated diff and uses an independent internal reviewer for material changes. The Project Owner may request optional ChatGPT advisory review of the report or explicitly request independent verification.
 
 ## Governance changes
 
-Changes to this OMP 2.0 governance contract must themselves use the normal review path.
+Changes to the [Jev engineering governance contract](omp-2.0-governance.md) follow the same pull request and approval process.
 
 No model may silently weaken governance by editing its own rules as part of an unrelated implementation task.
 
