@@ -1,5 +1,7 @@
 # OMP 2.0 Provider Routing
 
+**Scope (14 December 2026):** This guide applies to work assigned to OMP 2.0. Codex is Jev's primary engineering harness and uses native OpenAI models through the current ChatGPT subscription. See [Jev engineering governance](omp-2.0-governance.md) for responsibility and approval rules.
+
 ## Separation of concerns
 
 Jev treats the following as separate layers:

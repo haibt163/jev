@@ -117,4 +117,4 @@ The root coordinator owns:
 - integrated verification;
 - final status;
 - user communication;
-- merge authorization.
+- verifying that the Project Owner has recorded explicit approval on the pull request before merge.

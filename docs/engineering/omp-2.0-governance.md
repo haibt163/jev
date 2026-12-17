@@ -1,11 +1,12 @@
-# OMP 2.0 Governance Contract
+# Jev Engineering Governance
 
-**Status:** Active working contract  
-**Scope:** Jev engineering operations only. No Jev application behavior is changed by this document.
+**Status:** Active working contract, updated 14 December 2026
+
+**Scope:** Jev engineering operations only.
 
 ## 1. Purpose
 
-OMP 2.0 is the controlled engineering harness for the Jev project. Its purpose is to let capable coding models execute engineering work with clear authority, bounded scope, deterministic verification, and minimal ambiguity.
+Codex is Jev's primary engineering harness. This contract gives engineering work clear authority, bounded scope, and repeatable verification. It also describes the OMP 2.0 workflow when OMP is assigned to a task.
 
 The target behavior is:
 
@@ -15,30 +16,24 @@ Inspection is preparation; implementation is the deliverable.
 
 ## 2. Governance
 
-The Jev engineering hierarchy is:
+Jev has two governance lanes.
 
-1. **Project Owner — Human**
-   - Owns product intent, priorities, approvals, irreversible product choices, and final authorization to merge to `main`.
-2. **Chief Engineer — ChatGPT**
-   - Owns engineering architecture, task decomposition, technical standards, OMP operating policy, review of implementation evidence, and recommendations to the Project Owner.
-3. **Harness Agent — OMP 2.0**
-   - Owns execution orchestration, agent lifecycle, task boundaries, workspace context, verification flow, and handoffs.
-4. **Coding / specialist models**
-   - Perform reasoning and implementation inside the role and scope assigned by OMP.
-5. **Provider / routing infrastructure**
-   - Supplies model access. It does not own project decisions or workflow state.
+1. **Senior Engineer (Codex).** Owns routine technical decisions, engineering execution, verification, and pull request handoff. May investigate, implement, test, commit to dedicated sub-branches, push those branches, and open focused pull requests within the authorized task.
+2. **Project Owner.** Owns product intent, priorities, and final approval. Material product, financial, privacy, security, and destructive operational decisions require Owner authorization. Merging to `main` requires the Owner's explicit approval recorded on the pull request.
 
-No model may redefine the governance hierarchy during a task.
+The Senior Engineer is accountable for all delegated work and internal review. The Project Owner may request optional, report-based ChatGPT advisory review or explicitly request independent verification. Advisory and internal review carry no approval authority.
+
+Keep existing security and access controls. Obtain Owner authorization for production deployments, credential changes, significant scope expansion, and external actions beyond the authorized branch and pull request workflow.
 
 ## 3. Authority and conflict resolution
 
 When instructions appear to conflict, resolve them in this order:
 
 1. Project Owner decision or explicit standing order.
-2. Chief Engineer standing rule.
+2. Senior Engineer standing technical rule within delegated authority.
 3. Current task contract.
 4. Actual repository and runtime state.
-5. Active OMP orchestration contract.
+5. Active harness orchestration contract.
 6. Existing project convention.
 7. Safest reversible interpretation.
 
@@ -48,9 +43,9 @@ A model must not ask the human for a fact that can be established by reading the
 
 Ask the human only when the unresolved question is a genuine product preference, requires authority that has not been delegated, or is an irreversible action not covered by standing policy.
 
-## 4. Application freeze
+## 4. Application verification baseline
 
-While this governance PR is being established:
+For this governance update:
 
 - Do not add new Jev use cases.
 - Do not redesign Jev/API/application architecture.
@@ -70,7 +65,9 @@ targeted cleanup
 evidence review
 ```
 
-## 5. Single orchestration control plane
+## 5. Orchestration
+
+Codex uses native subagents for meaningful independent workstreams. The Senior Engineer assigns bounded scopes, coordinates review, integrates results, and verifies the final change.
 
 OMP 2.0 uses:
 
@@ -78,7 +75,7 @@ OMP 2.0 uses:
 - `pstack-omp` as the OMP execution adapter;
 - `orchestrate-omp` for parallel discovery, bounded implementation, specialist review, and root-owned verification.
 
-These components form the orchestration control plane.
+These components form the control plane for tasks assigned to OMP 2.0.
 
 Do not create a second independent orchestration policy in a project task prompt that contradicts the active OMP contract.
 
@@ -94,7 +91,7 @@ Read-only discovery. Finds relevant files, conventions, entry points, tests, com
 ### Planner / Designer
 Creates technical decomposition or design candidates when the task is genuinely architectural or ambiguous. Does not silently implement unless explicitly assigned implementation authority.
 
-### Implementer / Owner
+### Implementer
 Changes the assigned files. Investigates only as far as necessary to satisfy the task contract. Does not turn an implementation assignment into a repository-wide audit.
 
 ### Reviewer
@@ -124,7 +121,7 @@ No implementation dispatch is complete until it contains:
 - FORBIDDEN
 - REPORT
 
-Children start without the parent's conversation history. The task brief must therefore contain all information required to execute safely.
+Give each child all information required to execute safely in its task brief.
 
 ## 8. Necessary vs optional investigation
 
@@ -176,7 +173,7 @@ A new patch, commit, restack, conflict resolution, or material change creates a 
 
 ## 11. Workspace and filesystem truth
 
-OMP 2.0 must treat workspace facts as mechanical state, not assumptions.
+Establish workspace facts through direct inspection.
 
 Before implementation, establish where practical:
 
@@ -218,9 +215,11 @@ For ordinary Jev implementation work:
 - inspect `git status` and `git diff` as needed;
 - modify only assigned files;
 - stage only the intended files;
-- create a focused commit when the task contract authorizes it;
-- do not push to a protected/default branch unless explicitly authorized;
-- do not merge to `main` without Project Owner approval.
+- create focused commits on dedicated branches and open a pull request for every repository change;
+- never commit or push directly to `main`;
+- merge to `main` only after the Project Owner explicitly approves the pull request on record.
+
+See the [Jev Git policy](git-policy.md) for approval and handoff details.
 
 The normal Jev delivery path is:
 
@@ -233,9 +232,11 @@ implementation
   ↓
 tests / evidence
   ↓
-Chief Engineer review
+independent internal review for material changes
   ↓
-Project Owner approval
+pull request
+  ↓
+recorded Project Owner approval
   ↓
 main
 ```
@@ -255,13 +256,13 @@ Do not keep working merely to find additional work.
 
 ## 15. Provider independence
 
-OMP chooses the role and workflow.
+The Senior Engineer chooses the role and workflow. OMP manages its assigned work through its own orchestration components.
 
-Codex Router chooses the provider path.
+Codex uses native OpenAI models through the current ChatGPT subscription. The [OMP provider routing guide](provider-routing.md) applies when the Owner assigns OMP.
 
 The underlying model is replaceable.
 
-A task must not depend on a specific model name unless the Project Owner or Chief Engineer has deliberately made that model part of the experiment or task contract.
+A task must not depend on a specific model name unless the Project Owner or Senior Engineer has made that model part of the experiment or task contract.
 
 Model routing metadata may be recorded for research, but model identity does not change the acceptance criteria.
 

@@ -1,5 +1,11 @@
 # Jev Playground — Project Progress Report
 
+## 14 December 2026 verification
+
+- **VERIFIED.** On merged `main` at `9eb3f01`, lint, 51 deterministic tests, and the production build passed. The build reported a Rolldown module-directive warning.
+- **FAILED on main.** TypeScript found an invalid `CandidateInput` re-export. The [fix PR](https://github.com/haibt163/jev/pull/9) preserves the public type path and passes local typecheck, lint, all 51 tests, and build. Its Vercel preview reports **FAILED**. The build logs require Vercel access.
+- **VERIFIED.** At 320 and 390 px, Chromium exercised Compare & Choose and expanded Content Triage results with mocked local API responses. At both widths the result fit the viewport and no page errors occurred. Physical-device testing remains open.
+
 **Updated:** 18 September 2026  
 **Repository:** `haibt163/jev`  
 **Production path:** `https://jevtypesafe.vercel.app/`
@@ -212,9 +218,9 @@ Implementation branch
   ↓
 tests + evidence
   ↓
-Chief Engineer review
+Senior Engineer verifies the integrated diff
   ↓
-Product Owner approval
+Project Owner approves on the pull request
   ↓
 main
 ```
